@@ -15,7 +15,7 @@
 .btn.filled:hover{ background:var(--ka-blue-dark); border-color:var(--ka-blue-dark); }
 .btn.nav-wa{ border:1.5px solid #CBD5E1; color:var(--ka-ink); background:#fff; }
 .nav-actions{ gap:10px; }
-@media(max-width:1180px){ .btn.nav-wa{ display:none; } }
+
 
 /* Header */
 header{ background:rgba(255,255,255,.94); }
@@ -87,3 +87,17 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   .svc-hero-photo:hover img,.svc-card:hover{ transform:none; }
   .ka-reveal{ opacity:1; transform:none; transition:none; }
 }
+
+/* Navigation: readable, sentence case, no wrapping */
+@media(min-width:1051px){
+  .navlinks{ font-family:var(--font-body); font-size:14px; letter-spacing:0; text-transform:none; gap:22px; font-weight:600; }
+  .navlinks a{ white-space:nowrap; color:var(--ka-steel); opacity:1; }
+  .navlinks a:hover{ color:var(--ka-blue); }
+  .mega-toggle{ display:none; }
+  .mega-cat h5{ font-family:var(--font-body); letter-spacing:0; text-transform:none; font-size:13px; color:var(--ka-blue); }
+}
+.wordmark{ flex-shrink:0; margin-right:24px; }
+.wordmark img{ height:40px; }
+.nav-actions .btn{ white-space:nowrap; padding:10px 18px; font-size:14px; }
+@media(max-width:1320px){ .btn.nav-wa{ display:none; } }
+@media(min-width:1051px) and (max-width:1200px){ .navlinks{ gap:16px; font-size:13px; } }
