@@ -29,7 +29,7 @@ header{ background:rgba(255,255,255,.94); }
 .hero .btn.on-dark{ border-color:var(--ka-ink); color:var(--ka-ink); }
 .hero .on-dark{ color:var(--ka-ink); }
 @media(min-width:960px){
-  .hero-inner.ka-has-photo{ display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr); column-gap:56px; align-items:center; }
+  .hero-inner.ka-has-photo{ max-width:1180px; display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr); column-gap:56px; align-items:center; }
   .hero-inner.ka-has-photo > *{ grid-column:1; }
   .hero-inner.ka-has-photo > .svc-hero-photo{ grid-column:2; grid-row:1 / span 8; height:400px; margin-top:0; }
 }
