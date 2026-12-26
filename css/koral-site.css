@@ -1,0 +1,103 @@
+/* Koral Advisory site layer, December 2026.
+   Loaded after each page's own styles. Light theme, pill buttons,
+   sentence-case labels, photo heroes and quiet motion. */
+
+:root{ --ka-blue:#0369A1; --ka-blue-dark:#075985; --ka-ink:#0F172A; --ka-steel:#334155; --ka-mute:#475569; --ka-line:#E2E8F0; --ka-paper:#F8FAFC; --ka-tint:#F0F9FF; --ka-wa:#25D366; }
+
+/* Type and labels */
+.eyebrow,.eyebrow.on-dark{ font-family:var(--font-body); font-size:14px; letter-spacing:0; text-transform:none; font-weight:700; color:var(--ka-blue); }
+.crumb{ font-family:var(--font-body); font-size:13px; color:var(--ka-mute); }
+.crumb a{ color:var(--ka-blue); }
+
+/* Buttons */
+.btn{ font-family:var(--font-body); font-size:15px; letter-spacing:0; text-transform:none; font-weight:700; padding:12px 22px; border-radius:100px; border-color:var(--ka-ink); }
+.btn.filled{ background:var(--ka-blue); border-color:var(--ka-blue); color:#fff; }
+.btn.filled:hover{ background:var(--ka-blue-dark); border-color:var(--ka-blue-dark); }
+.btn.nav-wa{ border:1.5px solid #CBD5E1; color:var(--ka-ink); background:#fff; }
+.nav-actions{ gap:10px; }
+
+
+/* Header */
+header{ background:rgba(255,255,255,.94); }
+.wordmark img{ height:46px; width:auto; }
+
+/* Hero: light, with a photo beside the copy */
+.hero{ background:var(--ka-paper); color:var(--ka-ink); padding:64px 0 64px; }
+.hero .mesh{ display:none; }
+.hero h1{ color:var(--ka-ink); font-weight:800; letter-spacing:-0.02em; }
+.hero p.sub{ color:var(--ka-steel); font-size:17px; }
+.hero .btn.on-dark{ border-color:var(--ka-ink); color:var(--ka-ink); }
+.hero .on-dark{ color:var(--ka-ink); }
+@media(min-width:960px){
+  .hero-inner.ka-has-photo{ max-width:1180px; display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr); column-gap:56px; align-items:center; }
+  .hero-inner.ka-has-photo > *{ grid-column:1; }
+  .hero-inner.ka-has-photo > .svc-hero-photo{ grid-column:2; grid-row:1 / span 8; height:400px; margin-top:0; }
+}
+.svc-hero-photo{ border-radius:20px; box-shadow:0 16px 32px rgba(15,23,42,.12); }
+.svc-hero-photo img{ transition:transform 1.2s ease; }
+.svc-hero-photo:hover img{ transform:scale(1.04); }
+
+/* Page load motion: one short entrance for the hero */
+@keyframes kaRise{ from{ opacity:0; transform:translateY(18px); } }
+.hero .crumb,.hero .eyebrow{ animation:kaRise .6s ease-out both; }
+.hero h1{ animation:kaRise .7s ease-out .08s both; }
+.hero p.sub{ animation:kaRise .7s ease-out .16s both; }
+.hero .svc-hero-photo{ animation:kaRise .8s ease-out .24s both; }
+
+/* Sections and cards */
+.svc-card{ border-color:var(--ka-line); border-radius:16px; transition:transform .25s ease, box-shadow .25s ease; }
+.svc-card:hover{ transform:translateY(-3px); box-shadow:0 14px 28px rgba(15,23,42,.08); }
+.info-box{ background:var(--ka-tint); border-left-color:var(--ka-blue); border-radius:12px; }
+.cta{ background:#fff; border-top:1px solid var(--ka-line); }
+.contact-form button[type="submit"]{ border-radius:100px; background:var(--ka-blue); font-family:var(--font-body); letter-spacing:0; text-transform:none; font-size:16px; font-weight:700; }
+
+/* Footer */
+footer.ka-footer{ display:block; background:var(--ka-paper); color:var(--ka-steel); border-top:1px solid var(--ka-line); padding:0; font-family:var(--font-body); font-size:14px; letter-spacing:0; }
+.ka-footer .ka-foot-top{ display:flex; gap:48px; flex-wrap:wrap; padding:56px 0 32px; }
+.ka-footer .ka-foot-brand{ flex:1 1 300px; min-width:0; }
+.ka-footer .ka-foot-brand img{ height:48px; width:auto; }
+.ka-footer .ka-foot-brand p{ margin-top:14px; line-height:1.6; max-width:340px; }
+.ka-footer .ka-foot-col{ flex:0 1 190px; min-width:150px; }
+.ka-footer h4{ font-size:15px; color:var(--ka-ink); margin-bottom:12px; font-weight:700; }
+.ka-footer .ka-foot-col a{ display:block; color:var(--ka-steel); line-height:2.1; }
+.ka-footer .ka-foot-col a:hover{ color:var(--ka-blue); }
+.ka-footer .ka-foot-bottom{ border-top:1px solid var(--ka-line); padding:18px 0 26px; font-size:13px; color:var(--ka-mute); display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+
+/* Bottom bar that stays in view */
+.ka-bar{ position:sticky; bottom:0; z-index:40; background:var(--ka-ink); color:#fff; }
+.ka-bar .wrap{ display:flex; justify-content:space-between; align-items:center; gap:16px; padding-top:12px; padding-bottom:12px; flex-wrap:wrap; }
+.ka-bar span{ font-size:15px; font-weight:600; }
+.ka-bar .ka-bar-btns{ display:flex; gap:10px; }
+.ka-bar a{ font-weight:700; font-size:15px; padding:10px 20px; border-radius:100px; }
+.ka-bar .ka-bar-wa{ background:var(--ka-wa); color:var(--ka-ink); }
+.ka-bar .ka-bar-quote{ background:#fff; color:var(--ka-blue); }
+@media(max-width:640px){ .ka-bar span{ display:none; } .ka-bar .wrap{ justify-content:center; } }
+body.ka-has-bar .whatsapp-float{ bottom:84px; }
+
+/* Scroll reveal, used by koral-site.js */
+.ka-reveal{ opacity:0; transform:translateY(16px); transition:opacity .6s ease, transform .6s ease; }
+.ka-reveal.ka-in{ opacity:1; transform:none; }
+
+/* Focus */
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{ outline:3px solid var(--ka-blue); outline-offset:2px; }
+
+@media (prefers-reduced-motion: reduce){
+  .hero .crumb,.hero .eyebrow,.hero h1,.hero p.sub,.hero .svc-hero-photo{ animation:none; }
+  .svc-hero-photo img,.svc-card{ transition:none; }
+  .svc-hero-photo:hover img,.svc-card:hover{ transform:none; }
+  .ka-reveal{ opacity:1; transform:none; transition:none; }
+}
+
+/* Navigation: readable, sentence case, no wrapping */
+@media(min-width:1051px){
+  .navlinks{ font-family:var(--font-body); font-size:14px; letter-spacing:0; text-transform:none; gap:22px; font-weight:600; }
+  .navlinks a{ white-space:nowrap; color:var(--ka-steel); opacity:1; }
+  .navlinks a:hover{ color:var(--ka-blue); }
+  .mega-toggle{ display:none; }
+  .mega-cat h5{ font-family:var(--font-body); letter-spacing:0; text-transform:none; font-size:13px; color:var(--ka-blue); }
+}
+.wordmark{ flex-shrink:0; margin-right:24px; }
+.wordmark img{ height:40px; }
+.nav-actions .btn{ white-space:nowrap; padding:10px 18px; font-size:14px; }
+@media(max-width:1320px){ .btn.nav-wa{ display:none; } }
+@media(min-width:1051px) and (max-width:1200px){ .navlinks{ gap:16px; font-size:13px; } }
