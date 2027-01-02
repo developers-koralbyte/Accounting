@@ -199,6 +199,26 @@
 .kh-hero-sub{margin-top:22px;font-size:19px;line-height:1.6;color:#334155;max-width:560px}
 .kh-promises{list-style:none;margin-top:26px;display:flex;flex-direction:column;gap:12px;font-size:16px}
 .kh-promises li{display:flex;gap:10px;align-items:center}
+.kh-hero-ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.kh-hero-grid{align-items:center}
+.kh-film{position:relative;flex:0 1 520px;width:100%;min-width:0}
+.kh-film-frame{position:relative;border-radius:24px;overflow:hidden;aspect-ratio:9/10;background:#F8FAFC}
+.kh-film-frame::after{content:"";position:absolute;inset:0;border-radius:24px;box-shadow:inset 0 0 0 1px rgba(15,23,42,.08);pointer-events:none}
+.kh-film video{display:block;width:100%;height:100%;object-fit:cover}
+.kh-film-btns{position:absolute;right:14px;bottom:14px;display:flex;gap:8px;z-index:1}
+.kh-film-btns button{display:flex;align-items:center;justify-content:center;gap:8px;height:44px;min-width:44px;padding:0 14px;border:1px solid rgba(15,23,42,.14);border-radius:100px;background:rgba(255,255,255,.94);color:#0F172A;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.kh-film-btns button[hidden]{display:none}
+.kh-film-btns button:hover{background:#fff;border-color:#0369A1}
+.kh-film-btns button:focus-visible{outline:3px solid #38BDF8;outline-offset:2px}
+.kh-film-btns svg{width:16px;height:16px;flex-shrink:0}
+.kh-quote{margin-top:48px;scroll-margin-top:100px}
+.kh-quote .kh-opts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.kh-quote .kh-opt{align-items:flex-start}
+.kh-quote-send{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) auto;gap:12px;align-items:end}
+.kh-quote .kh-submit{margin-top:0;min-height:46px;width:auto;min-width:236px;padding:0 24px;white-space:nowrap}
+@media(max-width:1100px){.kh-quote .kh-opts{grid-template-columns:repeat(2,minmax(0,1fr))}.kh-quote-send{grid-template-columns:repeat(2,minmax(0,1fr))}.kh-quote .kh-submit{grid-column:1 / -1;width:100%;min-height:52px}}
+@media(max-width:960px){.kh-hero-grid{gap:0;align-items:stretch}.kh-hero-copy{display:contents}.kh-film{flex:none;max-width:560px;margin-top:28px}.kh-hero-ctas,.kh-promises,.kh-badges{order:1}.kh-hero-ctas{order:0}.kh-quote{margin-top:32px}}
+@media(max-width:560px){.kh-quote .kh-opts,.kh-quote-send{grid-template-columns:minmax(0,1fr)}.kh-film-btns{right:10px;bottom:10px}.kh-film-btns span{display:none}}
 .kh-badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:30px}
 .kh-badges span{font-size:13px;font-weight:600;background:#fff;border:1px solid #E2E8F0;padding:8px 14px;border-radius:100px;color:#334155}
 .kh-badges span:first-child{font-weight:700;color:#0F172A}
@@ -356,9 +376,16 @@
 <li><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="10" fill="#E0F2FE"/><path d="M6 10.5l2.5 2.5L14 7.5" stroke="#0369A1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Month to month, no long-term contract</li>
 <li><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="10" fill="#E0F2FE"/><path d="M6 10.5l2.5 2.5L14 7.5" stroke="#0369A1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>You speak to an accountant, never a call centre</li>
 </ul>
+<div class="kh-hero-ctas kh-r3"><a href="#quote" class="btn filled">Get my free plan</a><a href="https://wa.me/60178769786" class="btn" target="_blank" rel="noopener">WhatsApp us</a></div>
 <div class="kh-badges kh-r3"><span>Official Zoho partner</span><span>Works in Xero, QuickBooks and NetSuite</span><span>Led by qualified accountants with Big Four experience</span></div>
 </div>
-<form class="kh-card kh-form kh-r4" action="https://api.web3forms.com/submit" method="POST" data-ka-form="hero">
+<div class="kh-film kh-r4" id="kh-film">
+<div class="kh-film-frame"><video muted playsinline preload="metadata" poster="images/hero/koral-film-start.jpg" data-end="images/hero/koral-film-end.jpg" width="900" height="1000" aria-label="Short film: scattered invoices and amounts fall into line, grow into a chart and become the Koral Advisory logo, with the words Every number, in line."><source src="images/hero/koral-film.mp4" type="video/mp4"></video></div>
+<div class="kh-film-btns"><button type="button" id="kh-film-sound"></button><button type="button" id="kh-film-play"></button></div>
+</div>
+</div>
+<div class="kh-wrap">
+<form id="quote" class="kh-card kh-form kh-quote kh-r4" action="https://api.web3forms.com/submit" method="POST" data-ka-form="hero">
 <input type="hidden" name="access_key" value="fadf68e3-fb60-47f9-8ebd-bc38d1a28099">
 <input type="hidden" name="subject" value="New quote request from the Koral Advisory homepage">
 <input type="hidden" name="need" id="kh-need" value="Set up a company">
@@ -373,13 +400,13 @@
 </div>
 <p class="kh-step-label" style="margin-top:22px">Step 2 of 2</p>
 <p class="kh-card-q">Where should we send your plan?</p>
-<div class="kh-grid2">
+<div class="kh-quote-send">
 <label>Full name<input type="text" name="name" autocomplete="name" required></label>
 <label>Work email<input type="email" name="email" autocomplete="email" required></label>
 <label>WhatsApp number<input type="tel" name="whatsapp" autocomplete="tel" placeholder="+60"></label>
 <label>Country<select name="country"><option value="Malaysia">Malaysia</option><option value="Indonesia">Indonesia</option><option value="UAE">UAE</option><option value="United States">United States</option><option value="Canada">Canada</option><option value="Not sure yet">Not sure yet</option></select></label>
-</div>
 <button type="submit" class="kh-submit" id="kh-hero-cta">Get my setup plan</button>
+</div>
 <p class="kh-note">Free, with no obligation. We reply within one business day.</p>
 <span class="ka-form-status" role="status"></span>
 </form>
@@ -658,6 +685,33 @@
   tabs('.kh-tab','data-path','data-panel'); tabs('.kh-area','data-area','data-area-panel');
   var mq=window.matchMedia('(prefers-reduced-motion: reduce)'), track=document.querySelector('.kh-track');
   function motion(){ if(track) track.style.animationPlayState = mq.matches ? 'paused' : 'running'; }
+  // Hero film: plays once without sound, then rests on the logo. Does not start by itself for reduced motion or data saver.
+  (function(){
+    var v=document.querySelector('#kh-film video'); if(!v) return;
+    var play=document.getElementById('kh-film-play'), snd=document.getElementById('kh-film-sound'), touched=false;
+    var I=function(d){ return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+d+'</svg>'; };
+    var P=I('<path d="M7 4l13 8-13 8z" fill="currentColor"/>'), S=I('<path d="M8 5v14M16 5v14"/>'), R=I('<path d="M4 12a8 8 0 1 0 2.5-5.8M4 4v5h5"/>');
+    var ON=I('<path d="M4 9v6h4l5 4V5L8 9zM17 9a4 4 0 0 1 0 6M19.5 6.5a8 8 0 0 1 0 11"/>'), OFF=I('<path d="M4 9v6h4l5 4V5L8 9zM17 9.5l5 5M22 9.5l-5 5"/>');
+    function ui(){
+      var run=!v.paused && !v.ended;
+      play.innerHTML = run ? S : (v.ended ? R+'<span>Replay</span>' : P+'Play film');
+      play.setAttribute('aria-label', run ? 'Pause film' : (v.ended ? 'Replay film' : 'Play film'));
+      snd.innerHTML = v.muted ? OFF : ON; snd.hidden = !run;
+      snd.setAttribute('aria-label', v.muted ? 'Turn sound on' : 'Turn sound off');
+    }
+    function go(){ var p=v.play(); if(p && p.catch) p.catch(function(){ if(v.currentTime===0) v.poster=v.getAttribute('data-end'); ui(); }); }
+    play.addEventListener('click', function(){ touched=true; if(v.paused || v.ended) go(); else v.pause(); });
+    snd.addEventListener('click', function(){ v.muted=!v.muted; });
+    ['play','pause','ended','volumechange'].forEach(function(n){ v.addEventListener(n, ui); });
+    var saver=navigator.connection && navigator.connection.saveData, still=mq.matches || saver;
+    if(still) v.poster=v.getAttribute('data-end');
+    if('IntersectionObserver' in window) new IntersectionObserver(function(es){ es.forEach(function(x){
+      if(!x.isIntersecting) v.pause();
+      else if(!still && !touched && !v.ended) go();
+    }); },{threshold:.35}).observe(v);
+    else if(!still) go();
+    ui();
+  })();
   motion(); if(mq.addEventListener) mq.addEventListener('change', motion);
 })();
 </script>
