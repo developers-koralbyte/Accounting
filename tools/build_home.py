@@ -81,10 +81,17 @@ TIERS = [
     ('Junior Accountant', '$1,600', '/mo', 'or $15 per hour', 'Bookkeeping, bank reconciliations and accounts payable for a single entity.', '', 'Get started', False),
     ('Accountant', '$2,500', '/mo', 'or $20 per hour', 'Monthly close, management reports and marketplace or Shopify accounting.', 'Popular', 'Get started', True),
     ('Senior Accountant', '$4,200', '/mo', 'or $25 per hour', 'Multi-entity close, KPI reporting, NetSuite and financial cleanup.', 'Advanced', 'Get started', False),
-    ('Account Manager', 'Custom quote', '', 'Custom scope', 'A dedicated finance lead with fractional CFO support for larger teams.', 'Enterprise', 'Talk to us', False),
+    ('Account Manager', 'Custom quote', '', 'Custom scope', 'A dedicated finance lead who runs a larger accounting team for you.', 'Enterprise', 'Talk to us', False),
+]
+# Same prices appear on the US and Canada country pages and fractional CFO pages.
+CFO_TIERS = [
+    ('CFO Advisory', '$3,500', '/mo', 'About 20 hours a month', 'A monthly review call, a cash forecast and a KPI pack, so you always know where you stand.', '', 'Get started', False),
+    ('Fractional CFO', '$7,500', '/mo', 'About 40 hours a month', 'Budgets, board reporting and fundraising support from a CFO who also leads your finance team.', 'Full support', 'Get started', True),
+    ('Financial Model Build', 'From $9,000', '', 'One-time project', 'A full financial model for a fundraise or a board plan, built around your business.', '', 'Get a quote', False),
 ]
 FAQS = [
-    ('How much do your accounting services cost?', 'For US and Canadian companies, monthly plans start at $1,600. For Malaysia, Indonesia and the UAE, we send a fixed quote within one business day, based on your entity, transaction volume and the services you need.'),
+    ('How much do your accounting services cost?', 'For US and Canadian companies, monthly accounting plans start at $1,600. For Malaysia, Indonesia and the UAE, we send a fixed quote within one business day, based on your entity, transaction volume and the services you need.'),
+    ('How much does a fractional CFO cost?', 'For US and Canadian companies, CFO Advisory is $3,500 a month for about 20 hours, and a full Fractional CFO is $7,500 a month for about 40 hours. A financial model build starts from $9,000 as a one-time project. All CFO prices are in US dollars. For Malaysia, Indonesia and the UAE, we send a fixed quote within one business day.'),
     ('Can you help a foreign company set up in Malaysia or Indonesia?', 'Yes. We register Sdn Bhd companies in Malaysia and PT PMA companies in Indonesia for foreign owners, and handle the bank account, tax registration, licences and work passes that follow.'),
     ('Can you take over from our current accountant?', 'Yes. We collect your records, catch up any backlog and take over the monthly close and filings, usually without you changing software.'),
     ('Which accounting software do you use?', 'We are an official Zoho partner and also work in Xero, QuickBooks and NetSuite. For e-commerce we connect Shopify and Amazon Seller Central.'),
@@ -112,8 +119,9 @@ steps = '\n'.join('<div class="kh-step ka-step"><em>Step %d</em><strong>%s</stro
 area_tabs = '\n'.join('<button type="button" role="tab" class="kh-area" data-area="%d" aria-selected="%s">%s</button>' % (i, 'true' if i == 0 else 'false', e(a[0])) for i, a in enumerate(AREAS))
 area_panels = '\n'.join('''<div class="kh-area-panel" data-area-panel="{i}"{hidden}><div class="kh-score"><span class="kh-ring" style="border-color:{ring}">{score}</span><div><strong>{label}</strong><p>{note}</p></div></div><ul class="kh-fixes">{fixes}</ul></div>'''.format(
     i=i, hidden='' if i == 0 else ' hidden', ring=ring(sc), score=sc, label=e(l), note=e(n), fixes=''.join('<li><span>%s</span><b class="%s">%s</b></li>' % (e(t), TAG[g], e(g)) for t, g in fx)) for i, (l, sc, n, fx) in enumerate(AREAS))
-tiers = '\n'.join('<div class="kh-tier ka-card%s"><div class="kh-tier-head"><strong>%s</strong>%s</div><p class="kh-price">%s<small>%s</small></p><p class="kh-hourly">%s</p><p class="kh-fit">%s</p><a href="#contact" class="btn%s">%s</a></div>' % (
-    ' kh-tier-hl' if hl else '', e(n), '<b>%s</b>' % e(bd) if bd else '', e(p), e(per), e(hr), e(fit), ' filled' if hl else '', e(cta)) for n, p, per, hr, fit, bd, cta, hl in TIERS)
+tier_html = lambda ts: '\n'.join('<div class="kh-tier ka-card%s"><div class="kh-tier-head"><strong>%s</strong>%s</div><p class="kh-price">%s<small>%s</small></p><p class="kh-hourly">%s</p><p class="kh-fit">%s</p><a href="#contact" class="btn%s">%s</a></div>' % (
+    ' kh-tier-hl' if hl else '', e(n), '<b>%s</b>' % e(bd) if bd else '', e(p), e(per), e(hr), e(fit), ' filled' if hl else '', e(cta)) for n, p, per, hr, fit, bd, cta, hl in ts)
+tiers, cfo_tiers = tier_html(TIERS), tier_html(CFO_TIERS)
 faqs = '\n'.join('<details class="ka-faq"><summary>%s<span aria-hidden="true">+</span></summary><p>%s</p></details>' % (e(q), e(a)) for q, a in FAQS)
 faq_ld = json.dumps({'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in FAQS]})
 org_ld = json.dumps({'@context': 'https://schema.org', '@type': ['Organization', 'ProfessionalService'], 'name': 'Koral Advisory', 'url': 'https://www.koraladvisory.com/', 'logo': 'https://www.koraladvisory.com/images/logo-koral-advisory-transparent.png',
@@ -240,6 +248,7 @@ HOME_CSS = '''<style>
 .kh-fixes li{display:flex;justify-content:space-between;gap:16px;background:#F1F5F9;border-radius:10px;padding:12px 14px;font-size:14px}
 .kh-t-red{color:#B91C1C}.kh-t-amber{color:#B45309}.kh-t-blue{color:#0369A1}.kh-t-green{color:#15803D}
 .kh-tier{background:#fff;border-radius:18px;padding:24px;border:1px solid #E2E8F0;display:flex;flex-direction:column;gap:10px}
+.kh-price-sub{margin-top:56px;font-family:var(--font-display);font-size:26px;line-height:1.2;letter-spacing:-0.02em;font-weight:800;color:#0F172A}
 .kh-tier-hl{border:2px solid #0369A1}
 .kh-tier-head{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:26px}.kh-tier-head strong{font-size:17px}
 .kh-tier-head b{font-size:12px;background:#0369A1;color:#fff;padding:4px 10px;border-radius:100px}
@@ -435,6 +444,11 @@ BODY = f'''<main class="kh">
 <p class="kh-lead">Outsourced accounting for US and Canadian companies, billed monthly or hourly. For Malaysia, Indonesia and the UAE we send a fixed quote within one business day, based on your entity and volume.</p>
 <div class="kh-g4">
 {tiers}
+</div>
+<h3 class="kh-price-sub" id="cfo-pricing">Fractional CFO</h3>
+<p class="kh-lead">Senior finance leadership for US and Canadian companies, without a full-time hire. Prices in US dollars.</p>
+<div class="kh-g3">
+{cfo_tiers}
 </div>
 </div>
 </section>
