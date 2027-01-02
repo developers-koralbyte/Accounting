@@ -103,6 +103,20 @@
   .breadcrumb-svc{ font-family:var(--font-mono); font-size:10.5px; color:var(--ink-soft-dark); margin-bottom:14px; }
   .breadcrumb-svc a{ text-decoration:underline; }
   .svc-hero-photo{ height:260px; border-radius:16px; overflow:hidden; margin-top:28px; }
+  .pricing-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:18px; margin-top:36px; text-align:left; }
+  @media(max-width:980px){ .pricing-grid{ grid-template-columns:1fr 1fr; } }
+  @media(max-width:600px){ .pricing-grid{ grid-template-columns:1fr; } }
+  .price-card{ background:var(--white); border:1px solid rgba(15,23,42,.08); border-radius:16px; padding:26px 22px; display:flex; flex-direction:column; }
+  .price-card.popular{ border-color:var(--coral); box-shadow:0 16px 36px rgba(3,105,161,.14); position:relative; }
+  .price-tag{ font-family:var(--font-mono); font-size:10px; letter-spacing:.08em; text-transform:uppercase; color:var(--coral); background:rgba(3,105,161,.1); border-radius:100px; padding:4px 10px; display:inline-block; margin-bottom:12px; align-self:flex-start; }
+  .price-card h3{ font-family:var(--font-display); font-weight:600; font-size:17px; margin-bottom:6px; }
+  .price-amount{ font-family:var(--font-display); font-weight:700; font-size:26px; margin-bottom:2px; }
+  .price-alt{ font-size:12px; color:var(--ink-soft-light); margin-bottom:16px; }
+  .price-card ul{ list-style:none; margin-bottom:20px; flex-grow:1; }
+  .price-card li{ font-size:13px; line-height:1.6; color:var(--steel); padding:8px 0 8px 20px; position:relative; border-top:1px solid rgba(15,23,42,.06); }
+  .price-card li:first-child{ border-top:none; }
+  .price-card li::before{ content:"\2713"; position:absolute; left:0; top:8px; color:var(--coral); font-weight:700; }
+  .price-card .btn{ width:100%; justify-content:center; margin-top:auto; border:1.5px solid var(--ink); }
   .svc-detail-body{ max-width:74ch; }
   .svc-detail-body p{ font-size:15.5px; line-height:1.75; color:var(--ink-soft-light); margin-bottom:18px; }
   .svc-detail-list{ list-style:none; margin:26px 0 34px; }
@@ -251,6 +265,13 @@
     <p>Bringing in a full-time CFO before your business is ready for one is a common and costly misstep. A fractional arrangement gives you the same calibre of financial judgment, scaled to what your business needs right now.</p><p>Our fractional CFOs have led finance functions for growing e-commerce and SaaS businesses, so the guidance you receive is grounded in operating experience rather than theory.</p>
     <h2 style="font-family:var(--font-display); font-weight:600; font-size:22px; margin:34px 0 6px;">How it works</h2>
     <ol class="svc-steps"><li>We review your current financial position and reporting in detail</li><li>We establish a recurring cadence for strategic and operational check-ins</li><li>We support you directly in board meetings, financing conversations, and major decisions</li></ol>
+  </div>
+</section>
+<section class="pad" id="pricing" style="padding-top:0;">
+  <div class="wrap">
+    <h2 class="cfo-price-h" style="margin-top:0">Fractional CFO pricing</h2>
+    <p class="cfo-price-p">For Canadian companies. Month to month, with no long-term contract. Prices in US dollars.</p>
+    <div class="pricing-grid cfo-grid"><div class="price-card"><h3>CFO Advisory</h3><div class="price-amount">$3,500/mo</div><div class="price-alt">About 20 hours a month</div><ul><li>Monthly review call with your CFO</li><li>Rolling cash forecast</li><li>Monthly KPI pack</li></ul><a class="btn" href="#contact">Get started</a></div><div class="price-card popular"><span class="price-tag">Full support</span><h3>Fractional CFO</h3><div class="price-amount">$7,500/mo</div><div class="price-alt">About 40 hours a month</div><ul><li>Budgets and board reporting</li><li>Fundraising and lender support</li><li>Leadership of your finance team</li></ul><a class="btn filled" href="#contact">Get started</a></div><div class="price-card"><h3>Financial Model Build</h3><div class="price-amount">From $9,000</div><div class="price-alt">One-time project</div><ul><li>Full model for a fundraise or board plan</li><li>Built around your business</li><li>Fixed quote before we start</li></ul><a class="btn" href="#contact">Get started</a></div></div>
   </div>
 </section>
 <section class="cta" id="contact">
